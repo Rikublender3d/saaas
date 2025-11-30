@@ -108,7 +108,7 @@ export default function GoalDetailPage({ params }: { params: Promise<{ id: strin
           <Link href="/goals">
             <Button variant="ghost" size="sm" className="mb-4">
               <ArrowLeft />
-              Back to Goals
+              目標に戻る
             </Button>
           </Link>
           <div className="flex items-start justify-between">
@@ -119,9 +119,9 @@ export default function GoalDetailPage({ params }: { params: Promise<{ id: strin
               <div className="flex items-center gap-2 mb-4">
                 <Badge className={goal.status === "on-track" ? "bg-accent/20 text-accent" : "bg-muted"}>
                   <CheckCircle2 className="h-4 w-4" />
-                  On Track
+                  順調
                 </Badge>
-                <Badge variant="outline">{goal.category.charAt(0).toUpperCase() + goal.category.slice(1)}</Badge>
+                <Badge variant="outline">{goal.category === "diversity" ? "多様性" : goal.category === "equity" ? "公平性" : "インクルージョン"}</Badge>
               </div>
               <p className="text-muted-foreground text-lg">{goal.description}</p>
             </div>
@@ -135,7 +135,7 @@ export default function GoalDetailPage({ params }: { params: Promise<{ id: strin
                 <Target className="h-5 w-5 text-primary" />
               </div>
             </div>
-            <h3 className="text-sm font-medium text-muted-foreground mb-1">Overall Progress</h3>
+            <h3 className="text-sm font-medium text-muted-foreground mb-1">総合進捗</h3>
             <p className="text-3xl font-bold tracking-tight mb-2">{goal.progress}%</p>
             <Progress value={goal.progress} className="h-2" />
           </Card>
@@ -146,9 +146,9 @@ export default function GoalDetailPage({ params }: { params: Promise<{ id: strin
                 <TrendingUp className="h-5 w-5" style={{ color: "hsl(var(--chart-1))" }} />
               </div>
             </div>
-            <h3 className="text-sm font-medium text-muted-foreground mb-1">Current Value</h3>
+            <h3 className="text-sm font-medium text-muted-foreground mb-1">現在の値</h3>
             <p className="text-3xl font-bold tracking-tight">{goal.currentValue}</p>
-            <p className="text-sm text-muted-foreground mt-1">Target: {goal.targetValue}</p>
+            <p className="text-sm text-muted-foreground mt-1">目標: {goal.targetValue}</p>
           </Card>
 
           <Card className="p-6">
@@ -157,10 +157,10 @@ export default function GoalDetailPage({ params }: { params: Promise<{ id: strin
                 <Calendar className="h-5 w-5" style={{ color: "hsl(var(--chart-2))" }} />
               </div>
             </div>
-            <h3 className="text-sm font-medium text-muted-foreground mb-1">Time Remaining</h3>
+            <h3 className="text-sm font-medium text-muted-foreground mb-1">残り時間</h3>
             <p className="text-3xl font-bold tracking-tight">6</p>
             <p className="text-sm text-muted-foreground mt-1">
-              months until {new Date(goal.deadline).toLocaleDateString()}
+              ヶ月（期限: {new Date(goal.deadline).toLocaleDateString()}）
             </p>
           </Card>
         </div>
@@ -169,8 +169,8 @@ export default function GoalDetailPage({ params }: { params: Promise<{ id: strin
           <div className="lg:col-span-2 space-y-6">
             <Card className="p-6">
               <div className="mb-6">
-                <h3 className="text-lg font-semibold mb-1">Progress Trend</h3>
-                <p className="text-sm text-muted-foreground">Historical progress over time</p>
+                <h3 className="text-lg font-semibold mb-1">進捗トレンド</h3>
+                <p className="text-sm text-muted-foreground">時系列での進捗履歴</p>
               </div>
               <ResponsiveContainer width="100%" height={250}>
                 <LineChart data={goal.progressHistory}>
@@ -193,52 +193,52 @@ export default function GoalDetailPage({ params }: { params: Promise<{ id: strin
             <Card className="p-6">
               <div className="flex items-center justify-between mb-6">
                 <div>
-                  <h3 className="text-lg font-semibold mb-1">Action Plans & Initiatives</h3>
+                  <h3 className="text-lg font-semibold mb-1">アクションプランとイニシアティブ</h3>
                   <p className="text-sm text-muted-foreground">
-                    {completedTasks} of {totalTasks} tasks completed
+                    {completedTasks} / {totalTasks} タスク完了
                   </p>
                 </div>
                 <Dialog open={open} onOpenChange={setOpen}>
                   <DialogTrigger asChild>
                     <Button>
                       <PlusCircle />
-                      Add Initiative
+                      イニシアティブを追加
                     </Button>
                   </DialogTrigger>
                   <DialogContent className="max-w-2xl">
                     <DialogHeader>
-                      <DialogTitle>Create New Initiative</DialogTitle>
-                      <DialogDescription>Add an action plan to support this goal</DialogDescription>
+                      <DialogTitle>新しいイニシアティブを作成</DialogTitle>
+                      <DialogDescription>この目標をサポートするアクションプランを追加</DialogDescription>
                     </DialogHeader>
                     <div className="space-y-4">
                       <div>
-                        <Label htmlFor="init-title">Initiative Title</Label>
-                        <Input id="init-title" placeholder="e.g., Launch women in tech scholarship program" />
+                        <Label htmlFor="init-title">イニシアティブタイトル</Label>
+                        <Input id="init-title" placeholder="例: 女性向けテック奨学金プログラムを開始" />
                       </div>
                       <div>
-                        <Label htmlFor="init-description">Description</Label>
+                        <Label htmlFor="init-description">説明</Label>
                         <Textarea
                           id="init-description"
-                          placeholder="Describe the initiative and its objectives..."
+                          placeholder="イニシアティブとその目標を説明..."
                           rows={3}
                         />
                       </div>
                       <div className="grid grid-cols-2 gap-4">
                         <div>
-                          <Label htmlFor="init-owner">Owner</Label>
-                          <Input id="init-owner" placeholder="Name or team" />
+                          <Label htmlFor="init-owner">オーナー</Label>
+                          <Input id="init-owner" placeholder="名前またはチーム" />
                         </div>
                         <div>
-                          <Label htmlFor="init-due">Due Date</Label>
+                          <Label htmlFor="init-due">期限</Label>
                           <Input id="init-due" type="date" />
                         </div>
                       </div>
                     </div>
                     <DialogFooter>
                       <Button variant="outline" onClick={() => setOpen(false)}>
-                        Cancel
+                        キャンセル
                       </Button>
-                      <Button onClick={() => setOpen(false)}>Create Initiative</Button>
+                      <Button onClick={() => setOpen(false)}>イニシアティブを作成</Button>
                     </DialogFooter>
                   </DialogContent>
                 </Dialog>
@@ -266,7 +266,7 @@ export default function GoalDetailPage({ params }: { params: Promise<{ id: strin
                             ) : (
                               <Clock className="h-3 w-3" />
                             )}
-                            {initiative.status === "completed" ? "Completed" : "In Progress"}
+                            {initiative.status === "completed" ? "完了" : "進行中"}
                           </Badge>
                         </div>
                         <p className="text-sm text-muted-foreground mb-3">{initiative.description}</p>
@@ -277,7 +277,7 @@ export default function GoalDetailPage({ params }: { params: Promise<{ id: strin
                           </span>
                           <span className="flex items-center gap-1">
                             <Calendar className="h-3 w-3" />
-                            Due {new Date(initiative.dueDate).toLocaleDateString()}
+                            期限: {new Date(initiative.dueDate).toLocaleDateString()}
                           </span>
                         </div>
                         <div className="flex items-center gap-2 mb-2">
@@ -305,43 +305,43 @@ export default function GoalDetailPage({ params }: { params: Promise<{ id: strin
 
           <div className="space-y-6">
             <Card className="p-6">
-              <h3 className="text-lg font-semibold mb-4">Goal Details</h3>
+              <h3 className="text-lg font-semibold mb-4">目標詳細</h3>
               <div className="space-y-4">
                 <div>
-                  <p className="text-sm text-muted-foreground mb-1">Owner</p>
+                  <p className="text-sm text-muted-foreground mb-1">オーナー</p>
                   <p className="text-sm font-medium flex items-center gap-2">
                     <Users className="h-4 w-4" />
                     {goal.owner}
                   </p>
                 </div>
                 <div>
-                  <p className="text-sm text-muted-foreground mb-1">Created</p>
+                  <p className="text-sm text-muted-foreground mb-1">作成日</p>
                   <p className="text-sm font-medium">{new Date(goal.createdAt).toLocaleDateString()}</p>
                 </div>
                 <div>
-                  <p className="text-sm text-muted-foreground mb-1">Deadline</p>
+                  <p className="text-sm text-muted-foreground mb-1">期限</p>
                   <p className="text-sm font-medium flex items-center gap-2">
                     <Calendar className="h-4 w-4" />
                     {new Date(goal.deadline).toLocaleDateString()}
                   </p>
                 </div>
                 <div>
-                  <p className="text-sm text-muted-foreground mb-1">Category</p>
-                  <Badge variant="outline">{goal.category.charAt(0).toUpperCase() + goal.category.slice(1)}</Badge>
+                  <p className="text-sm text-muted-foreground mb-1">カテゴリー</p>
+                  <Badge variant="outline">{goal.category === "diversity" ? "多様性" : goal.category === "equity" ? "公平性" : "インクルージョン"}</Badge>
                 </div>
               </div>
             </Card>
 
             <Card className="p-6">
-              <h3 className="text-lg font-semibold mb-4">Key Milestones</h3>
+              <h3 className="text-lg font-semibold mb-4">主要マイルストーン</h3>
               <div className="space-y-3">
                 <div className="flex items-start gap-3">
                   <div className="p-1.5 bg-chart-2/20 rounded-full mt-0.5">
                     <CheckCircle2 className="h-3 w-3" style={{ color: "hsl(var(--chart-2))" }} />
                   </div>
                   <div>
-                    <p className="text-sm font-medium">Bias Training Complete</p>
-                    <p className="text-xs text-muted-foreground">Dec 2024</p>
+                    <p className="text-sm font-medium">バイアストレーニング完了</p>
+                    <p className="text-xs text-muted-foreground">2024年12月</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
@@ -349,8 +349,8 @@ export default function GoalDetailPage({ params }: { params: Promise<{ id: strin
                     <Clock className="h-3 w-3 text-accent" />
                   </div>
                   <div>
-                    <p className="text-sm font-medium">Partnership Launch</p>
-                    <p className="text-xs text-muted-foreground">Mar 2025</p>
+                    <p className="text-sm font-medium">パートナーシップ開始</p>
+                    <p className="text-xs text-muted-foreground">2025年3月</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
@@ -358,8 +358,8 @@ export default function GoalDetailPage({ params }: { params: Promise<{ id: strin
                     <Clock className="h-3 w-3" />
                   </div>
                   <div>
-                    <p className="text-sm font-medium">Mentorship Program Live</p>
-                    <p className="text-xs text-muted-foreground">Apr 2025</p>
+                    <p className="text-sm font-medium">メンターシッププログラム開始</p>
+                    <p className="text-xs text-muted-foreground">2025年4月</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
@@ -367,8 +367,8 @@ export default function GoalDetailPage({ params }: { params: Promise<{ id: strin
                     <Target className="h-3 w-3" />
                   </div>
                   <div>
-                    <p className="text-sm font-medium">Reach 45% Target</p>
-                    <p className="text-xs text-muted-foreground">Jun 2025</p>
+                    <p className="text-sm font-medium">45%目標達成</p>
+                    <p className="text-xs text-muted-foreground">2025年6月</p>
                   </div>
                 </div>
               </div>

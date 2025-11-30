@@ -9,6 +9,7 @@ import { Checkbox } from "@/components/ui/checkbox"
 import { Label } from "@/components/ui/label"
 import { Progress } from "@/components/ui/progress"
 import { useRouter } from "next/navigation"
+import { DashboardHeader } from "@/components/dashboard-header"
 
 // Mock survey data - in real app, fetch from database
 const getSurveyData = (id: string) => ({
@@ -97,140 +98,143 @@ export default function TakeSurveyPage({ params }: { params: Promise<{ id: strin
   const currentSectionData = survey.sections[currentSection]
 
   return (
-    <div className="min-h-screen bg-background">
-      <div className="container mx-auto px-4 py-8 max-w-3xl">
-        <div className="mb-8">
-          <h1 className="text-4xl font-bold tracking-tight text-balance mb-2">{survey.title}</h1>
-          <p className="text-muted-foreground text-lg">{survey.description}</p>
-        </div>
-
-        <Card className="p-6 mb-6">
-          <div className="flex items-center justify-between mb-2">
-            <span className="text-sm font-medium">Progress</span>
-            <span className="text-sm text-muted-foreground">
-              {answeredQuestions} of {totalQuestions} questions
-            </span>
-          </div>
-          <Progress value={progress} className="h-2" />
-        </Card>
-
-        <Card className="p-6 mb-6">
-          <div className="mb-6">
-            <h2 className="text-2xl font-semibold mb-2">
-              Section {currentSection + 1}: {currentSectionData.title}
-            </h2>
-            <p className="text-muted-foreground">{currentSectionData.description}</p>
+    <>
+      <DashboardHeader />
+      <div className="min-h-screen bg-background">
+        <div className="container mx-auto px-4 py-8 max-w-3xl">
+          <div className="mb-8">
+            <h1 className="text-4xl font-bold tracking-tight text-balance mb-2">{survey.title}</h1>
+            <p className="text-muted-foreground text-lg">{survey.description}</p>
           </div>
 
-          <div className="space-y-8">
-            {currentSectionData.questions.map((question, index) => (
-              <div key={question.id} className="pb-6 border-b last:border-b-0">
-                <Label className="text-base font-medium mb-3 block">
-                  {index + 1}. {question.text}
-                  {question.required && <span className="text-destructive ml-1">*</span>}
-                </Label>
+          <Card className="p-6 mb-6">
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-sm font-medium">進捗</span>
+              <span className="text-sm text-muted-foreground">
+                {answeredQuestions} / {totalQuestions} 質問
+              </span>
+            </div>
+            <Progress value={progress} className="h-2" />
+          </Card>
 
-                {question.type === "rating" && (
-                  <div>
+          <Card className="p-6 mb-6">
+            <div className="mb-6">
+              <h2 className="text-2xl font-semibold mb-2">
+                セクション {currentSection + 1}: {currentSectionData.title}
+              </h2>
+              <p className="text-muted-foreground">{currentSectionData.description}</p>
+            </div>
+
+            <div className="space-y-8">
+              {currentSectionData.questions.map((question, index) => (
+                <div key={question.id} className="pb-6 border-b last:border-b-0">
+                  <Label className="text-base font-medium mb-3 block">
+                    {index + 1}. {question.text}
+                    {question.required && <span className="text-destructive ml-1">*</span>}
+                  </Label>
+
+                  {question.type === "rating" && (
+                    <div>
+                      <RadioGroup
+                        value={responses[question.id] as string}
+                        onValueChange={(value) => handleResponse(question.id, value)}
+                        className="flex gap-2 mt-3"
+                      >
+                        {Array.from({ length: (question.scale?.max || 5) - (question.scale?.min || 1) + 1 }, (_, i) => {
+                          const value = (question.scale?.min || 1) + i
+                          return (
+                            <div key={value} className="flex flex-col items-center gap-1 flex-1">
+                              <RadioGroupItem value={value.toString()} id={`${question.id}-${value}`} />
+                              <Label htmlFor={`${question.id}-${value}`} className="text-sm font-normal cursor-pointer">
+                                {value}
+                              </Label>
+                            </div>
+                          )
+                        })}
+                      </RadioGroup>
+                      {question.scale && (
+                        <div className="flex justify-between text-xs text-muted-foreground mt-2">
+                          <span>{question.scale.minLabel}</span>
+                          <span>{question.scale.maxLabel}</span>
+                        </div>
+                      )}
+                    </div>
+                  )}
+
+                  {question.type === "radio" && (
                     <RadioGroup
                       value={responses[question.id] as string}
                       onValueChange={(value) => handleResponse(question.id, value)}
-                      className="flex gap-2 mt-3"
+                      className="space-y-2 mt-3"
                     >
-                      {Array.from({ length: (question.scale?.max || 5) - (question.scale?.min || 1) + 1 }, (_, i) => {
-                        const value = (question.scale?.min || 1) + i
-                        return (
-                          <div key={value} className="flex flex-col items-center gap-1 flex-1">
-                            <RadioGroupItem value={value.toString()} id={`${question.id}-${value}`} />
-                            <Label htmlFor={`${question.id}-${value}`} className="text-sm font-normal cursor-pointer">
-                              {value}
-                            </Label>
-                          </div>
-                        )
-                      })}
-                    </RadioGroup>
-                    {question.scale && (
-                      <div className="flex justify-between text-xs text-muted-foreground mt-2">
-                        <span>{question.scale.minLabel}</span>
-                        <span>{question.scale.maxLabel}</span>
-                      </div>
-                    )}
-                  </div>
-                )}
-
-                {question.type === "radio" && (
-                  <RadioGroup
-                    value={responses[question.id] as string}
-                    onValueChange={(value) => handleResponse(question.id, value)}
-                    className="space-y-2 mt-3"
-                  >
-                    {question.options?.map((option) => (
-                      <div key={option} className="flex items-center gap-2">
-                        <RadioGroupItem value={option} id={`${question.id}-${option}`} />
-                        <Label htmlFor={`${question.id}-${option}`} className="font-normal cursor-pointer">
-                          {option}
-                        </Label>
-                      </div>
-                    ))}
-                  </RadioGroup>
-                )}
-
-                {question.type === "checkbox" && (
-                  <div className="space-y-2 mt-3">
-                    {question.options?.map((option) => {
-                      const currentValues = (responses[question.id] as string[]) || []
-                      return (
+                      {question.options?.map((option) => (
                         <div key={option} className="flex items-center gap-2">
-                          <Checkbox
-                            id={`${question.id}-${option}`}
-                            checked={currentValues.includes(option)}
-                            onCheckedChange={(checked) => handleCheckboxChange(question.id, option, checked === true)}
-                          />
+                          <RadioGroupItem value={option} id={`${question.id}-${option}`} />
                           <Label htmlFor={`${question.id}-${option}`} className="font-normal cursor-pointer">
                             {option}
                           </Label>
                         </div>
-                      )
-                    })}
-                  </div>
-                )}
+                      ))}
+                    </RadioGroup>
+                  )}
 
-                {question.type === "text" && (
-                  <Textarea
-                    placeholder="Your response..."
-                    value={(responses[question.id] as string) || ""}
-                    onChange={(e) => handleResponse(question.id, e.target.value)}
-                    rows={4}
-                    className="mt-3"
-                  />
-                )}
-              </div>
-            ))}
+                  {question.type === "checkbox" && (
+                    <div className="space-y-2 mt-3">
+                      {question.options?.map((option) => {
+                        const currentValues = (responses[question.id] as string[]) || []
+                        return (
+                          <div key={option} className="flex items-center gap-2">
+                            <Checkbox
+                              id={`${question.id}-${option}`}
+                              checked={currentValues.includes(option)}
+                              onCheckedChange={(checked) => handleCheckboxChange(question.id, option, checked === true)}
+                            />
+                            <Label htmlFor={`${question.id}-${option}`} className="font-normal cursor-pointer">
+                              {option}
+                            </Label>
+                          </div>
+                        )
+                      })}
+                    </div>
+                  )}
+
+                  {question.type === "text" && (
+                    <Textarea
+                      placeholder="回答を入力..."
+                      value={(responses[question.id] as string) || ""}
+                      onChange={(e) => handleResponse(question.id, e.target.value)}
+                      rows={4}
+                      className="mt-3"
+                    />
+                  )}
+                </div>
+              ))}
+            </div>
+          </Card>
+
+          <div className="flex gap-3">
+            {currentSection > 0 && (
+              <Button
+                variant="outline"
+                size="lg"
+                onClick={() => setCurrentSection(currentSection - 1)}
+                className="flex-1"
+              >
+                前のセクション
+              </Button>
+            )}
+            {currentSection < survey.sections.length - 1 ? (
+              <Button size="lg" onClick={() => setCurrentSection(currentSection + 1)} className="flex-1">
+                次のセクション
+              </Button>
+            ) : (
+              <Button size="lg" onClick={handleSubmit} className="flex-1">
+                調査を提出
+              </Button>
+            )}
           </div>
-        </Card>
-
-        <div className="flex gap-3">
-          {currentSection > 0 && (
-            <Button
-              variant="outline"
-              size="lg"
-              onClick={() => setCurrentSection(currentSection - 1)}
-              className="flex-1"
-            >
-              Previous Section
-            </Button>
-          )}
-          {currentSection < survey.sections.length - 1 ? (
-            <Button size="lg" onClick={() => setCurrentSection(currentSection + 1)} className="flex-1">
-              Next Section
-            </Button>
-          ) : (
-            <Button size="lg" onClick={handleSubmit} className="flex-1">
-              Submit Survey
-            </Button>
-          )}
         </div>
       </div>
-    </div>
+    </>
   )
 }

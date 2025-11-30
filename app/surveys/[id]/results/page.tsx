@@ -91,16 +91,16 @@ export default function SurveyResultsPage({ params }: { params: Promise<{ id: st
       <div className="container mx-auto px-4 py-8 max-w-7xl">
         <div className="flex items-center justify-between mb-8">
           <div>
-            <h1 className="text-4xl font-bold tracking-tight text-balance mb-2">{results.title} - Results</h1>
-            <p className="text-muted-foreground text-lg">Comprehensive analysis of survey responses</p>
+            <h1 className="text-4xl font-bold tracking-tight text-balance mb-2">{results.title} - 結果</h1>
+            <p className="text-muted-foreground text-lg">調査回答の包括的分析</p>
           </div>
           <div className="flex gap-2">
             <Link href={`/surveys/${id}`}>
-              <Button variant="outline">View Survey</Button>
+              <Button variant="outline">調査を表示</Button>
             </Link>
             <Button onClick={handleExport}>
               <Download />
-              Export Report
+              レポートをエクスポート
             </Button>
           </div>
         </div>
@@ -112,9 +112,9 @@ export default function SurveyResultsPage({ params }: { params: Promise<{ id: st
                 <Users className="h-5 w-5 text-primary" />
               </div>
             </div>
-            <h3 className="text-sm font-medium text-muted-foreground mb-1">Total Responses</h3>
+            <h3 className="text-sm font-medium text-muted-foreground mb-1">総回答数</h3>
             <p className="text-3xl font-bold tracking-tight">{results.totalResponses}</p>
-            <p className="text-sm text-muted-foreground mt-1">out of {results.totalParticipants} participants</p>
+            <p className="text-sm text-muted-foreground mt-1">/ {results.totalParticipants} 参加者</p>
           </Card>
 
           <Card className="p-6">
@@ -123,7 +123,7 @@ export default function SurveyResultsPage({ params }: { params: Promise<{ id: st
                 <TrendingUp className="h-5 w-5 text-accent" />
               </div>
             </div>
-            <h3 className="text-sm font-medium text-muted-foreground mb-1">Response Rate</h3>
+            <h3 className="text-sm font-medium text-muted-foreground mb-1">回答率</h3>
             <p className="text-3xl font-bold tracking-tight">{results.responseRate}%</p>
             <Progress value={results.responseRate} className="h-2 mt-2" />
           </Card>
@@ -134,9 +134,9 @@ export default function SurveyResultsPage({ params }: { params: Promise<{ id: st
                 <TrendingUp className="h-5 w-5 text-foreground" />
               </div>
             </div>
-            <h3 className="text-sm font-medium text-muted-foreground mb-1">Avg. Belonging Score</h3>
+            <h3 className="text-sm font-medium text-muted-foreground mb-1">平均帰属感スコア</h3>
             <p className="text-3xl font-bold tracking-tight">3.85</p>
-            <p className="text-sm text-muted-foreground mt-1">out of 5.0</p>
+            <p className="text-sm text-muted-foreground mt-1">/ 5.0</p>
           </Card>
         </div>
 
@@ -145,11 +145,11 @@ export default function SurveyResultsPage({ params }: { params: Promise<{ id: st
             <Card key={question.id} className="p-6">
               <div className="mb-6">
                 <h3 className="text-lg font-semibold mb-2">
-                  Question {index + 1}: {question.text}
+                  質問 {index + 1}: {question.text}
                 </h3>
                 {question.average && (
                   <p className="text-sm text-muted-foreground">
-                    Average Score: <span className="font-semibold text-foreground">{question.average.toFixed(2)}</span>{" "}
+                    平均スコア: <span className="font-semibold text-foreground">{question.average.toFixed(2)}</span>{" "}
                     / 5.0
                   </p>
                 )}
@@ -210,7 +210,7 @@ export default function SurveyResultsPage({ params }: { params: Promise<{ id: st
                           />
                           <span className="text-sm">{response.value}</span>
                         </div>
-                        <span className="text-sm font-semibold">{response.count} responses</span>
+                          <span className="text-sm font-semibold">{response.count} 回答</span>
                       </div>
                     ))}
                   </div>

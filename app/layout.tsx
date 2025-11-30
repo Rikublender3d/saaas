@@ -7,9 +7,8 @@ const _geist = Geist({ subsets: ["latin"] });
 const _geistMono = Geist_Mono({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: 'v0 App',
-  description: 'Created with v0',
-  generator: 'v0.app',
+  title: 'DEI Analytics Dashboard',
+  description: '組織の多様性、公平性、インクルージョンを追跡・管理するプラットフォーム',
   icons: {
     icon: [
       {

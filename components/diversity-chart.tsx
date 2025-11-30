@@ -16,8 +16,8 @@ export function DiversityChart() {
   return (
     <Card className="p-6">
       <div className="mb-6">
-        <h3 className="text-lg font-semibold mb-1">Gender Diversity by Department</h3>
-        <p className="text-sm text-muted-foreground">Breakdown of gender representation across teams</p>
+        <h3 className="text-lg font-semibold mb-1">部署別で見る多様性</h3>
+        <p className="text-sm text-muted-foreground">チーム間の属性データ</p>
       </div>
 
       <ResponsiveContainer width="100%" height={350}>
@@ -37,6 +37,6 @@ export function DiversityChart() {
           <Bar dataKey="nonBinary" fill="hsl(var(--chart-3))" radius={[4, 4, 0, 0]} />
         </BarChart>
       </ResponsiveContainer>
-    </Card>
+    </Card >
   )
 }

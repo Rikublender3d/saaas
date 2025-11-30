@@ -3,28 +3,28 @@ import { TrendingUp, Users, Target, Award } from "lucide-react"
 
 const metrics = [
   {
-    title: "Overall DEI Score",
+    title: "総合DEIスコア",
     value: "82",
     change: "+5.2%",
     trend: "up",
     icon: Award,
   },
   {
-    title: "Diversity Index",
+    title: "多様性スコア",
     value: "76",
     change: "+3.8%",
     trend: "up",
     icon: Users,
   },
   {
-    title: "Inclusion Score",
+    title: "インクルージョンスコア",
     value: "88",
     change: "+2.1%",
     trend: "up",
     icon: Target,
   },
   {
-    title: "Response Rate",
+    title: "調査回答率",
     value: "94%",
     change: "+1.3%",
     trend: "up",

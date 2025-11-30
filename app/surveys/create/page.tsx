@@ -89,26 +89,26 @@ export default function CreateSurveyPage() {
     <div className="min-h-screen bg-background">
       <div className="container mx-auto px-4 py-8 max-w-4xl">
         <div className="mb-8">
-          <h1 className="text-4xl font-bold tracking-tight text-balance mb-2">Create Survey</h1>
-          <p className="text-muted-foreground text-lg">Design your DEI assessment survey</p>
+          <h1 className="text-4xl font-bold tracking-tight text-balance mb-2">調査を作成</h1>
+          <p className="text-muted-foreground text-lg">DEI評価調査をデザイン</p>
         </div>
 
         <Card className="p-6 mb-6">
           <div className="space-y-4">
             <div>
-              <Label htmlFor="title">Survey Title</Label>
+              <Label htmlFor="title">調査タイトル</Label>
               <Input
                 id="title"
-                placeholder="e.g., Q1 2025 DEI Assessment"
+                placeholder="例: 2025年Q1 DEI評価"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
               />
             </div>
             <div>
-              <Label htmlFor="description">Description</Label>
+              <Label htmlFor="description">説明</Label>
               <Textarea
                 id="description"
-                placeholder="Describe the purpose of this survey..."
+                placeholder="この調査の目的を説明..."
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 rows={3}
@@ -125,9 +125,9 @@ export default function CreateSurveyPage() {
                 <div className="flex-1 space-y-4">
                   <div className="flex items-start gap-3">
                     <div className="flex-1">
-                      <Label>Question {index + 1}</Label>
+                      <Label>質問 {index + 1}</Label>
                       <Input
-                        placeholder="Enter your question..."
+                        placeholder="質問を入力..."
                         value={question.text}
                         onChange={(e) => updateQuestion(question.id, { text: e.target.value })}
                         className="mt-1"
@@ -140,7 +140,7 @@ export default function CreateSurveyPage() {
 
                   <div className="flex gap-4 items-center">
                     <div className="flex-1">
-                      <Label>Question Type</Label>
+                      <Label>質問タイプ</Label>
                       <Select
                         value={question.type}
                         onValueChange={(value: QuestionType) => updateQuestion(question.id, { type: value })}
@@ -149,11 +149,11 @@ export default function CreateSurveyPage() {
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="text">Text Response</SelectItem>
-                          <SelectItem value="radio">Multiple Choice (Single)</SelectItem>
-                          <SelectItem value="checkbox">Multiple Choice (Multiple)</SelectItem>
-                          <SelectItem value="select">Dropdown</SelectItem>
-                          <SelectItem value="rating">Rating Scale</SelectItem>
+                          <SelectItem value="text">テキスト回答</SelectItem>
+                          <SelectItem value="radio">選択式（単一）</SelectItem>
+                          <SelectItem value="checkbox">選択式（複数）</SelectItem>
+                          <SelectItem value="select">ドロップダウン</SelectItem>
+                          <SelectItem value="rating">評価スケール</SelectItem>
                         </SelectContent>
                       </Select>
                     </div>
@@ -165,19 +165,19 @@ export default function CreateSurveyPage() {
                         onCheckedChange={(checked) => updateQuestion(question.id, { required: checked === true })}
                       />
                       <Label htmlFor={`required-${question.id}`} className="text-sm font-normal cursor-pointer">
-                        Required
+                        必須
                       </Label>
                     </div>
                   </div>
 
                   {(question.type === "radio" || question.type === "checkbox" || question.type === "select") && (
                     <div>
-                      <Label>Options</Label>
+                      <Label>選択肢</Label>
                       <div className="space-y-2 mt-2">
                         {(question.options || []).map((option, optionIndex) => (
                           <div key={optionIndex} className="flex gap-2">
                             <Input
-                              placeholder={`Option ${optionIndex + 1}`}
+                              placeholder={`選択肢 ${optionIndex + 1}`}
                               value={option}
                               onChange={(e) => updateOption(question.id, optionIndex, e.target.value)}
                             />
@@ -188,7 +188,7 @@ export default function CreateSurveyPage() {
                         ))}
                         <Button variant="outline" size="sm" onClick={() => addOption(question.id)}>
                           <PlusCircle className="h-4 w-4" />
-                          Add Option
+                          選択肢を追加
                         </Button>
                       </div>
                     </div>
@@ -197,48 +197,58 @@ export default function CreateSurveyPage() {
                   {question.type === "rating" && (
                     <div className="grid grid-cols-2 gap-4">
                       <div>
-                        <Label>Scale</Label>
+                        <Label>スケール</Label>
                         <div className="flex gap-2 mt-1">
                           <Input
                             type="number"
-                            placeholder="Min"
+                            placeholder="最小"
                             value={question.scale?.min || 1}
                             onChange={(e) =>
                               updateQuestion(question.id, {
-                                scale: { ...question.scale, min: Number.parseInt(e.target.value) || 1 },
+                                scale: { min: Number.parseInt(e.target.value) || 1, max: question.scale?.max || 5 },
                               })
                             }
                           />
                           <Input
                             type="number"
-                            placeholder="Max"
+                            placeholder="最大"
                             value={question.scale?.max || 5}
                             onChange={(e) =>
                               updateQuestion(question.id, {
-                                scale: { ...question.scale, max: Number.parseInt(e.target.value) || 5 },
+                                scale: { min: question.scale?.min || 1, max: Number.parseInt(e.target.value) || 5 },
                               })
                             }
                           />
                         </div>
                       </div>
                       <div>
-                        <Label>Labels (Optional)</Label>
+                        <Label>ラベル（オプション）</Label>
                         <div className="flex gap-2 mt-1">
                           <Input
-                            placeholder="Min label"
+                            placeholder="最小ラベル"
                             value={question.scale?.minLabel || ""}
                             onChange={(e) =>
                               updateQuestion(question.id, {
-                                scale: { ...question.scale, minLabel: e.target.value },
+                                scale: {
+                                  min: question.scale?.min || 1,
+                                  max: question.scale?.max || 5,
+                                  minLabel: e.target.value,
+                                  maxLabel: question.scale?.maxLabel,
+                                },
                               })
                             }
                           />
                           <Input
-                            placeholder="Max label"
+                            placeholder="最大ラベル"
                             value={question.scale?.maxLabel || ""}
                             onChange={(e) =>
                               updateQuestion(question.id, {
-                                scale: { ...question.scale, maxLabel: e.target.value },
+                                scale: {
+                                  min: question.scale?.min || 1,
+                                  max: question.scale?.max || 5,
+                                  minLabel: question.scale?.minLabel,
+                                  maxLabel: e.target.value,
+                                },
                               })
                             }
                           />
@@ -254,18 +264,18 @@ export default function CreateSurveyPage() {
 
         <Button variant="outline" size="lg" onClick={addQuestion} className="w-full mt-4 bg-transparent">
           <PlusCircle />
-          Add Question
+          質問を追加
         </Button>
 
         <div className="flex gap-3 mt-8">
           <Button variant="outline" size="lg" onClick={() => router.push("/surveys")} className="flex-1">
-            Cancel
+            キャンセル
           </Button>
           <Button variant="outline" size="lg" onClick={() => handleSave("draft")} className="flex-1">
-            Save Draft
+            下書き保存
           </Button>
           <Button size="lg" onClick={() => handleSave("active")} className="flex-1">
-            Publish Survey
+            調査を公開
           </Button>
         </div>
       </div>

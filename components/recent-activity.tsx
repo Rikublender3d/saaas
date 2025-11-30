@@ -4,34 +4,34 @@ import { FileText, Users, Award, TrendingUp } from "lucide-react"
 const activities = [
   {
     icon: FileText,
-    title: "Q4 DEI Survey Completed",
-    description: "248 responses collected",
-    time: "2 hours ago",
+    title: "Q4 DEI調査完了",
+    description: "248件の回答を収集",
+    time: "2時間前",
   },
   {
     icon: Users,
-    title: "New Mentorship Program Launched",
-    description: "52 participants enrolled",
-    time: "1 day ago",
+    title: "新しいメンターシッププログラム開始",
+    description: "52名が参加登録",
+    time: "1日前",
   },
   {
     icon: Award,
-    title: "Diversity Goal Achieved",
-    description: "Engineering team reached 40% target",
-    time: "3 days ago",
+    title: "多様性目標達成",
+    description: "エンジニアリングチームが40%の目標に到達",
+    time: "3日前",
   },
   {
     icon: TrendingUp,
-    title: "Inclusion Score Improved",
-    description: "Up 5 points from last quarter",
-    time: "1 week ago",
+    title: "インクルージョンスコア向上",
+    description: "前四半期から5ポイント上昇",
+    time: "1週間前",
   },
 ]
 
 export function RecentActivity() {
   return (
     <Card className="p-6">
-      <h3 className="text-lg font-semibold mb-4">Recent Activity</h3>
+      <h3 className="text-lg font-semibold mb-4">最近のアクティビティ</h3>
       <div className="space-y-4">
         {activities.map((activity, index) => {
           const Icon = activity.icon

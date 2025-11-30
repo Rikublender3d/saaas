@@ -14,8 +14,8 @@ export function InclusionScore() {
   return (
     <Card className="p-6 h-full">
       <div className="mb-4">
-        <h3 className="text-lg font-semibold mb-1">Inclusion Score</h3>
-        <p className="text-sm text-muted-foreground">Employee sentiment index</p>
+        <h3 className="text-lg font-semibold mb-1">インクルージョンスコア</h3>
+        <p className="text-sm text-muted-foreground">従業員感情指数（EI）</p>
       </div>
 
       <div className="relative">
@@ -41,22 +41,22 @@ export function InclusionScore() {
         <div className="absolute inset-0 flex items-center justify-center">
           <div className="text-center">
             <p className="text-4xl font-bold">88</p>
-            <p className="text-sm text-muted-foreground">out of 100</p>
+            <p className="text-sm text-muted-foreground">/ 100</p>
           </div>
         </div>
       </div>
 
       <div className="mt-6 space-y-3">
         <div className="flex items-center justify-between">
-          <span className="text-sm text-muted-foreground">Belonging</span>
+          <span className="text-sm text-muted-foreground">帰属感</span>
           <span className="text-sm font-medium">92</span>
         </div>
         <div className="flex items-center justify-between">
-          <span className="text-sm text-muted-foreground">Fairness</span>
+          <span className="text-sm text-muted-foreground">公平性</span>
           <span className="text-sm font-medium">86</span>
         </div>
         <div className="flex items-center justify-between">
-          <span className="text-sm text-muted-foreground">Voice</span>
+          <span className="text-sm text-muted-foreground">発言権</span>
           <span className="text-sm font-medium">85</span>
         </div>
       </div>
